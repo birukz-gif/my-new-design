@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Form</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+      overflow:hidden;
+    }
+
+    .container{
+      width:420px;
+      padding:40px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+      animation:fadeIn 1s ease;
+    }
+
+    .container h1{
+      color:white;
+      text-align:center;
+      margin-bottom:10px;
+      font-size:35px;
+    }
+
+    .container p{
+      color:#cbd5e1;
+      text-align:center;
+      margin-bottom:30px;
+      font-size:14px;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+      position:relative;
+    }
+
+    .input-box input,
+    .input-box textarea{
+      width:100%;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:15px;
+      background:rgba(255,255,255,0.12);
+      color:white;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .input-box textarea{
+      resize:none;
+      height:120px;
+    }
+
+    .input-box input::placeholder,
+    .input-box textarea::placeholder{
+      color:#cbd5e1;
+    }
+
+    .input-box input:focus,
+    .input-box textarea:focus{
+      background:rgba(255,255,255,0.18);
+      transform:scale(1.02);
+      box-shadow:0 0 10px #38bdf8;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      background:#38bdf8;
+      color:white;
+      font-size:17px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    button:hover{
+      background:#0ea5e9;
+      transform:translateY(-2px);
+      box-shadow:0 0 20px #38bdf8;
+    }
+
+    #success{
+      margin-top:20px;
+      text-align:center;
+      color:#4ade80;
+      display:none;
+      font-size:15px;
+      animation:fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .bg-circle{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(100px);
+      z-index:-1;
+    }
+
+    .circle1{
+      width:250px;
+      height:250px;
+      background:#38bdf8;
+      top:-50px;
+      left:-50px;
+    }
+
+    .circle2{
+      width:300px;
+      height:300px;
+      background:#8b5cf6;
+      bottom:-80px;
+      right:-80px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-circle circle1"></div>
+  <div class="bg-circle circle2"></div>
+
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>Send me a message directly from this website</p>
+
+    <form id="contact-form"
+    action="https://formspree.io/f/mvzbqnqa"
+    method="POST">
+
+      <div class="input-box">
+        <input type="text"
+        name="name"
+        placeholder="Your Name"
+        required>
+      </div>
+
+      <div class="input-box">
+        <input type="email"
+        name="email"
+        placeholder="Your Email"
+        required>
+      </div>
+
+      <div class="input-box">
+        <textarea
+        name="message"
+        placeholder="Your Message"
+        required></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+
+      <div id="success">
+        Message Sent Successfully ✔
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("contact-form");
+    const success = document.getElementById("success");
+
+    form.addEventListener("submit", function(){
+
+      setTimeout(() => {
+        success.style.display = "block";
+      }, 500);
+
+    });
+  </script>
+
+</body>
+</html>

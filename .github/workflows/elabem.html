@@ -1,0 +1,1155 @@
+<!--
+  Filename: index.html
+  Project: ebem design - Complete single-file storefront (rich demo)
+  Author: Generated for you (Biruk Kassaye)
+  Notes:
+    - Save as index.html and open in Visual Studio / VS Code.
+    - This file is intentionally long (>600 lines) and heavily commented for clarity.
+    - Replace placeholder images with your own assets by editing the PRODUCTS array in the JS.
+    - TeleBirr flow here is a client-side demo; production must implement server-side verification.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ELABEM DESIGN— Habesha Collection</title>
+  <meta name="description" content="elabem design - premium Habesha dresses for men, women and couple sets. ETB pricing, TeleBirr-ready demo." />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /**************************************************************************
+     * EBEM DESIGN - Single-file stylesheet (very detailed)
+     * - Luxury palette: deep navy, cream, gold accent
+     * - Large design system variables
+     * - Many utility classes, responsive layout, and animations
+     **************************************************************************/
+
+    /* -------------------------
+       Design tokens / variables
+       ------------------------- */
+    :root{
+      /* Colors */
+      --bg-900: #071026;   /* deep navy */
+      --bg-800: #0b1630;
+      --panel: #f8f5ef;    /* warm cream */
+      --ink: #0b1422;      /* deep ink for text */
+      --muted: #7b8290;
+      --gold: #f4c04a;     /* accent */
+      --gold-2: #e0a82e;
+      --accent-1: #6a4cff; /* violet accent */
+      --accent-2: #ff6b6b; /* coral accent */
+      --glass: rgba(255,255,255,0.06);
+
+      /* Typography */
+      --font-display: "Bebas Neue", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --scale-xs: 0.75rem;
+      --scale-sm: 0.875rem;
+      --scale-md: 1rem;
+      --scale-lg: 1.125rem;
+      --scale-xl: 1.5rem;
+
+      /* Spacing */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 36px;
+      --space-xxl: 56px;
+
+      /* Radius & shadows */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 6px 18px rgba(2,6,23,0.5);
+      --shadow-md: 0 20px 50px rgba(2,6,23,0.6);
+
+      /* Layout */
+      --container: 1200px;
+      --transition: 220ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    /* -------------------------
+       Page base
+       ------------------------- */
+    *{ box-sizing: border-box; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    html,body{ height:100%; }
+    body{
+      margin: 0;
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, var(--bg-900), var(--bg-800));
+      color: #e9eef8;
+      line-height: 1.45;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; height:auto; display:block; }
+
+    /* -------------------------
+       Container helpers
+       ------------------------- */
+    .wrap{
+      width:100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .row{
+      display:flex; gap: var(--space-lg); align-items:center;
+    }
+
+    /* -------------------------
+       Header & Navbar
+       ------------------------- */
+    header{
+      position: sticky;
+      top: 14px;
+      z-index: 120;
+      margin: var(--space-md) 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      padding: 12px 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+
+    /* Logo area */
+    .logo-area{ display:flex; gap:12px; align-items:center; }
+    .logo-badge{
+      width:72px; height:72px; border-radius:14px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--accent-1) 100%);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 12px 40px rgba(106,76,255,0.14);
+      cursor:pointer;
+      transform-origin:center;
+    }
+
+    /* Animated logo text */
+    .logo-text{
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height:1;
+      letter-spacing: 0.01em;
+      color: #07101a;
+      opacity: 0;
+      transform: translateY(6px) scale(.98);
+    }
+
+    /* logo intro animation classes */
+    .logo-intro .logo-badge { animation: logo-badge-enter 1100ms var(--transition) forwards; }
+    .logo-intro .logo-text { animation: logo-text-enter 1100ms calc(var(--transition)) forwards; }
+
+    @keyframes logo-badge-enter {
+      0% { transform: scale(.3) rotate(-12deg) translateY(-8px); opacity:0; filter: blur(6px); }
+      50%{ transform: scale(1.06) rotate(6deg) translateY(0); opacity:1; filter: blur(0); }
+      100%{ transform: scale(1) rotate(0deg) translateY(0); opacity:1; filter: none; }
+    }
+
+    @keyframes logo-text-enter {
+      0% { opacity: 0; transform: translateY(12px) scale(.96); letter-spacing: 0.02em; color: rgba(7,16,26,0); }
+      60%{ opacity: 1; transform: translateY(0) scale(1.02); color: rgba(7,16,26,0.98); }
+      100%{ transform: translateY(0) scale(1); color: #07101a; opacity: 1; }
+    }
+
+    /* Subtle breathing animation for logo badge while idle */
+    @keyframes logo-breathe {
+      0% { transform: scale(1); filter: drop-shadow(0 12px 40px rgba(106,76,255,0.12)); }
+      50%{ transform: scale(1.02); filter: drop-shadow(0 18px 58px rgba(106,76,255,0.16)); }
+      100%{ transform: scale(1); }
+    }
+    .logo-badge.idle { animation: logo-breathe 6s ease-in-out infinite; }
+
+    /* Nav links */
+    .nav-links{ display:flex; gap:18px; align-items:center; }
+    .nav-link{
+      color: var(--gold);
+      font-weight:700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: all 180ms ease;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .nav-link:hover{ color: #fff; transform: translateY(-3px); text-shadow: 0 2px 12px rgba(244,192,74,0.12); }
+
+    /* Action buttons in header */
+    .actions{ display:flex; gap:12px; align-items:center; }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      font-weight:700;
+      cursor:pointer;
+      transition: var(--transition);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent-1), var(--gold));
+      color: #07101a;
+      box-shadow: 0 14px 40px rgba(106,76,255,0.12);
+    }
+
+    /* -------------------------
+       HERO / Banner
+       ------------------------- */
+    .hero {
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-radius: 20px;
+      padding: var(--space-xxl);
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(800px 300px at 10% 20%, rgba(106,76,255,0.10), transparent 12%),
+        radial-gradient(600px 220px at 90% 80%, rgba(244,192,74,0.06), transparent 10%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 520px;
+      gap: var(--space-lg);
+      align-items:center;
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(244,192,74,0.12), rgba(106,76,255,0.07));
+      color: var(--gold);
+      font-weight:800;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 58px;
+      line-height:0.92;
+      margin: 14px 0;
+      color: #fff;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      color: rgba(233,238,248,0.82);
+      max-width: 680px;
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta { display:flex; gap:12px; align-items:center; }
+
+    /* Decorative ornament on hero right column */
+    .hero-panel{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* -------------------------
+       PRODUCTS GRID (wide)
+       ------------------------- */
+    section.products {
+      margin: var(--space-lg) 0;
+      padding: 0;
+    }
+
+    .products-toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      padding: 18px var(--space-lg);
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .controls{
+      display:flex; gap:12px; align-items:center;
+    }
+
+    .search {
+      background: rgba(255,255,255,0.02);
+      padding: 10px 12px;
+      border-radius: 12px;
+      display:flex; align-items:center; gap:8px;
+      min-width: 360px;
+    }
+    .search input{
+      background: transparent;
+      border: none;
+      color: #e9eef8;
+      outline: none;
+      font-size: 15px;
+      width: 320px;
+    }
+
+    .grid-products{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding: 26px var(--space-lg) var(--space-xxl);
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    /* Product card - large and wide */
+    .product-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 260ms ease, box-shadow 260ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover{ transform: translateY(-8px); box-shadow: var(--shadow-md); }
+
+    .product-media{
+      height: 420px;
+      border-radius: 12px;
+      overflow: hidden;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(180deg, rgba(244,192,74,0.04), rgba(106,76,255,0.02));
+      margin-bottom: 12px;
+    }
+
+    .product-info{
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .product-title{ font-weight:800; font-size:18px; color: #fff; }
+    .product-meta{ display:flex; align-items:center; justify-content:space-between; gap:12px; color: var(--muted); font-size: 14px; }
+
+    /* Price chip - click to show payment options */
+    .price-chip{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight:800;
+      color: var(--gold);
+      border: 1px solid rgba(255,255,255,0.03);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .price-chip:hover{ transform: translateY(-3px); box-shadow: 0 14px 40px rgba(244,192,74,0.06); }
+
+    .add-btn{
+      position:absolute;
+      right: 18px;
+      bottom: 18px;
+      background: linear-gradient(90deg, var(--accent-1), var(--gold));
+      color: #07101a;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow: 0 18px 40px rgba(106,76,255,0.12);
+      transition: transform var(--transition);
+    }
+    .add-btn:hover{ transform: translateY(-4px); }
+
+    /* payment hint that appears when hovering price */
+    .payment-hint{
+      display:none;
+      margin-top:8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .price-chip:hover + .payment-hint{ display:block; }
+
+    /* Product tags */
+    .tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .tag {
+      font-size:12px;
+      color: #07101a;
+      background: linear-gradient(90deg, var(--gold), rgba(244,192,74,0.7));
+      padding:6px 8px;
+      border-radius:999px;
+      font-weight:700;
+    }
+
+    /* -------------------------
+       Cart drawer (right)
+       ------------------------- */
+    .cart-drawer{
+      position:fixed; right:-460px; top:0; bottom:0; width:420px;
+      background: linear-gradient(180deg, #07101a, #071726);
+      padding: 18px; box-shadow: -40px 0 120px rgba(2,6,23,0.9);
+      border-radius: 12px 0 0 12px;
+      transition: right 320ms cubic-bezier(.2,.9,.3,1);
+      z-index: 220;
+      display:flex; flex-direction:column;
+    }
+    .cart-drawer.open{ right: 0; }
+    .cart-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+    .cart-items { overflow:auto; flex:1; padding-right:6px; }
+    .cart-row { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom: 1px dashed rgba(255,255,255,0.02); }
+    .cart-row .title{ font-weight:700; color:#fff; }
+    .cart-row .meta{ color:var(--muted); font-size:13px; }
+    .cart-footer{ padding-top:12px; border-top: 1px solid rgba(255,255,255,0.03); display:flex; flex-direction:column; gap:12px; }
+
+    /* -------------------------
+       Modal / Payment options
+       ------------------------- */
+    .backdrop{ position:fixed; inset:0; background: rgba(0,0,0,0.6); opacity:0; visibility:hidden; transition: opacity 180ms ease; z-index:210; }
+    .backdrop.active{ opacity:1; visibility:visible; }
+    .modal{
+      position:fixed; left:50%; top:50%; transform: translate(-50%,-50%) scale(.98);
+      width:640px; max-width:95%; background: linear-gradient(180deg,#0b1a2b,#07101a); color:#fff;
+      border-radius:14px; padding:18px; box-shadow: 0 40px 120px rgba(2,6,23,0.9); z-index: 230;
+      opacity:0; visibility:hidden; transition: all 200ms ease;
+    }
+    .modal.open{ opacity:1; visibility:visible; transform: translate(-50%,-50%) scale(1); }
+    .modal h3{ margin:0 0 6px 0; font-size:18px; }
+    .method{ padding:12px; border-radius:10px; background: rgba(255,255,255,0.02); display:flex; justify-content:space-between; gap:12px; cursor:pointer; }
+    .method:hover{ background: linear-gradient(90deg, rgba(127,92,255,0.06), rgba(244,192,74,0.03)); }
+
+    /* -------------------------
+       Footer
+       ------------------------- */
+    footer{
+      margin-top: var(--space-xxl);
+      padding: 28px var(--space-lg);
+      color: var(--muted);
+      text-align:center;
+    }
+    footer .small { font-size:13px; color:var(--muted); }
+
+    /* -------------------------
+       Responsive
+       ------------------------- */
+    @media (max-width: 1100px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid-products{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px){
+      header{ padding: 12px; margin: 8px; }
+      .logo-badge{ width:56px; height:56px; }
+      .hero { padding: var(--space-lg); }
+      .grid-products{ grid-template-columns: 1fr; padding: 20px; }
+      .product-media{ height:320px; }
+      .search input{ width: 160px; }
+    }
+
+    /* -------------------------
+       Utility helpers
+       ------------------------- */
+    .text-muted{ color: var(--muted); }
+    .center{ text-align:center; }
+    .sr-only{ position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+
+    /**************************************************************************
+     * End of CSS
+     **************************************************************************/
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap nav logo-intro" id="headerMain">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <!-- Left: Logo -->
+        <div class="logo-area" role="banner" aria-label="elebem design logo area">
+          <div class="logo-badge idle" id="logoBadge" title="elebem design badge">
+            <!-- stylized badge: geometric E (SVG) -->
+            <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="lg" x1="0" x2="1">
+                  <stop offset="0" stop-color="#6a4cff"/>
+                  <stop offset="1" stop-color="#f4c04a"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="18" fill="url(#lg)"></rect>
+              <g transform="translate(16,28)" fill="#07101a">
+                <rect x="0" y="0" width="56" height="10" rx="4"></rect>
+                <rect x="0" y="18" width="56" height="10" rx="4"></rect>
+                <rect x="0" y="36" width="56" height="10" rx="4"></rect>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="logo-text" id="logoText">
+              <p style="color: #f4c04a;font-size: 40px;font-weight: bold;text-shadow: #e9eef8;">EL ABEM DESIGN </p></div>
+            <div class="text-muted" style="font-size:12px;">Habesha • Tailored • Bold</div>
+          </div>
+        </div>
+
+        <!-- Right: nav & actions -->
+        <div class="row" style="align-items:center; gap:18px;">
+          <nav class="nav-links" aria-label="main navigation">
+            <a class="nav-link" href="#products">Drops</a>
+            <a class="nav-link" href="#about">About</a>
+            <a href="contactus.html" class="contact-btn">Contact Us</a>
+          </nav>
+
+          <div class="actions" role="region" aria-label="site actions">
+            <div class="search" title="search products">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#f8f5ef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="#f8f5ef" stroke-width="1.6"></circle></svg>
+              <input id="searchHeader" placeholder="Search Habesha dresses..." aria-label="Search products" />
+            </div>
+
+            <button class="btn btn-ghost" id="browseBtn">Browse</button>
+            <button class="btn btn-primary" id="cartToggle" aria-haspopup="dialog">Cart (<span id="cartCount">0</span>)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" aria-label="Welcome to elebem design">
+      <div class="hero-grid">
+        <!-- left content -->
+        <div>
+          <div class="hero-kicker">NEW COLLECTION • HABESHA EDITION</div>
+          <h1 class="hero-title">Wear the Unexpected</h1>
+          <p class="hero-sub">Hand-finished borders, premium weaves, and modern silhouettes inspired by Ethiopian textile traditions. Explore Habesha dresses tailored for men, women, and couples.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="scrollToSection('products')">Shop Habesha Drops</button>
+            <button class="btn btn-ghost" onclick="scrollToSection('about')">Our Story</button>
+          </div>
+          <div style="margin-top:18px;color:var(--muted); font-size:13px;">Tip: Click a price to see payment options (TeleBirr demo included).</div>
+        </div>
+
+        <!-- right hero panel -->
+        <div class="hero-panel center" aria-hidden="true">
+          <div style="padding:10px;">
+            <div style="font-weight:800; color:var(--gold); font-size:13px; margin-bottom:8px;"></div>
+            <div style="font-weight:800; font-size:22px; color:white;">Shema Elegance</div>
+            <div style="color:var(--muted); margin-top:6px;">Limited </div>
+            <div style="margin-top:12px;">
+              <img src="C:\Users\HP\Desktop\project/540dc9cd-3758-4901-a60b-15bf317fef56.jpeg" alt="Featured" style="border-radius:10px; width:100%; height:auto;" />
+            </div>
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
+              <button class="btn btn-primary" onclick="scrollToSection('products')">Shop Now</button>
+              <button class="btn btn-ghost" onclick="openPaymentDemo()">Pay Demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS toolbar -->
+    <section class="products" id="products" aria-label="Products">
+      <div class="products-toolbar">
+        <div class="controls">
+          <div style="font-weight:800; font-size:18px; margin-right:8px;">Habesha Drops</div>
+
+          <div class="search" style="min-width:400px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#f8f5ef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="#f8f5ef" stroke-width="1.6"></circle></svg>
+            <input id="searchInput" placeholder="Search by name, tag or style..." aria-label="Search products" />
+          </div>
+
+          <div class="controls" style="margin-left:8px;">
+            <select id="filterGender" style="padding:8px 12px; border-radius:10px; background:rgba(255,255,255,0.02); color:var(--gold); border:none;">
+              <option value="all">All</option>
+              <option value="women">Women</option>
+              <option value="men">Men</option>
+              <option value="couple">Couple</option>
+            </select>
+
+            <select id="sortBy" style="padding:8px 12px; border-radius:10px; background:rgba(255,255,255,0.02); color:var(--gold); border:none;">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button class="btn btn-ghost" id="viewGrid">Grid</button>
+          <button class="btn btn-ghost" id="viewList">List</button>
+        </div>
+      </div>
+
+      <!-- products grid -->
+      <div class="grid-products" id="productsGrid" role="list" aria-live="polite">
+        <!-- JS will inject product cards here -->
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="wrap" style="margin-top:20px;">
+      <h2 style="font-family:var(--font-display); color:var(--gold); font-size:28px;">About EL ABEM DESIGN</h2>
+      <p style="color:var(--muted); max-width:900px; margin-top:10px;">
+        EL ABEM DESIGN crafts premium Habesha dresses that celebrate Ethiopian weaving and tailoring traditions while offering modern silhouettes and finishing.
+        Our artisans hand-finish borders, reinforce seams, and select fabrics for durability and comfort. We design pieces that don't ask for permission — classic,
+        elevated garments made to be worn proudly in town, at ceremonies, and on stages.
+      </p>
+    </section>
+
+    <!-- Contact -->
+    
+  </main>
+
+  <!-- Cart drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div style="width:46px; height:46px; background:linear-gradient(90deg,var(--accent-1),var(--gold)); border-radius:10px;"></div>
+        <div>
+          <div style="font-weight:800; font-size:16px; color:#fff;">Your Cart</div>
+          <div style="font-size:13px; color:var(--muted);" id="cartItemCountText">0 items</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-ghost" id="closeCart">Close</button>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItemsPane" role="region" aria-label="Cart items">
+      <!-- Cart rows injected by JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="color:var(--muted);">Subtotal</div>
+        <div style="font-weight:800; font-size:18px;" id="cartSubtotal">ETB 0</div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-primary" id="checkoutBtn" style="flex:1;">Checkout</button>
+        <button class="btn btn-ghost" id="clearCartBtn" style="width:120px;">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Backdrop & Modal for payments -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <div>
+        <h3 id="paymentTitle">Payment Options</h3>
+        <div id="paymentSubtitle" style="color:var(--muted); font-size:13px;">Choose how to pay for <strong id="paymentFor">—</strong></div>
+      </div>
+      <div>
+        <button class="btn btn-ghost" id="closePayment">Close</button>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <div class="method" data-method="telebirr" tabindex="0" role="button" aria-pressed="false">
+        <div>
+          <div style="font-weight:800;">TeleBirr</div>
+          <div style="color:var(--muted); font-size:13px;">Mobile money popular in Ethiopia. Use TeleBirr app to send to merchant.</div>
+        </div>
+        <div style="font-weight:800; color:var(--gold);">Instant</div>
+      </div>
+
+      <div class="method" data-method="card" tabindex="0" role="button" aria-pressed="false" style="margin-top:10px;">
+        <div>
+          <div style="font-weight:800;">Card (Visa / Mastercard)</div>
+          <div style="color:var(--muted); font-size:13px;">Demo only — integrate real gateway in production.</div>
+        </div>
+        <div style="font-weight:800; color:var(--accent-1);">Online</div>
+      </div>
+
+      <div class="method" data-method="cod" tabindex="0" role="button" aria-pressed="false" style="margin-top:10px;">
+        <div>
+          <div style="font-weight:800;">Cash on Delivery</div>
+          <div style="color:var(--muted); font-size:13px;">Pay the delivery person in cash.</div>
+        </div>
+        <div style="font-weight:800; color:var(--muted);">Flexible</div>
+      </div>
+    </div>
+
+    <!-- TeleBirr steps panel -->
+    <div id="telebirrPanel" style="display:none; margin-top:12px;">
+      <div style="background: rgba(255,255,255,0.02); padding:12px; border-radius:10px;">
+        <div style="font-weight:700; margin-bottom:6px;">TeleBirr demo steps (how to pay)</div>
+        <ol style="color:var(--muted); margin-left:18px;">
+          <li>Open TeleBirr app on your phone.</li>
+          <li>Select "Send Money" and enter the merchant phone or merchant code (merchant: +2519xxxxxxx).</li>
+          <li>Enter the exact amount in ETB and add the product name in the note.</li>
+          <li>Complete transfer and paste the transaction ID below to confirm.</li>
+        </ol>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <input id="telebirrPhone" placeholder="Your TeleBirr phone (09...)" style="flex:1; padding:10px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.03); color:#fff;" />
+          <input id="telebirrTx" placeholder="Transaction ID" style="width:180px; padding:10px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.03); color:#fff;" />
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn btn-primary" id="telebirrVerify">Verify & Confirm</button>
+          <button class="btn btn-ghost" id="telebirrCancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:800; color:var(--gold);">elabem design</div>
+          <div class="small text-muted">Habesha • Tailored • Bold</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="small text-muted">© 2025 elbem design. All rights reserved.</div>
+          <div class="small text-muted">ETB pricing • TeleBirr demo flow</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================
+       JavaScript: site behavior
+       - Extensive and commented
+       ============================ -->
+  <script>
+    /**************************************************************************
+     * ELABEM DESIGN - Client-side JavaScript
+     * Features:
+     *  - Product catalog (Habesha dresses) with ETB pricing
+     *  - Search, filter, sort, pagination
+     *  - Cart with add/remove/update qty, persisted in localStorage
+     *  - Payment modal demo with TeleBirr flow
+     *  - Animated logo intro + idle breathing
+     **************************************************************************/
+
+    /* -------------------------
+       Utilities
+       ------------------------- */
+    function q(sel, root=document){ return root.querySelector(sel); }
+    function qa(sel, root=document){ return Array.from(root.querySelectorAll(sel)); }
+    function el(tag, props={}, children=[]){
+      const e = document.createElement(tag);
+      for(const k in props) { if(k.startsWith('on') && typeof props[k] === 'function') e.addEventListener(k.slice(2), props[k]); else e.setAttribute(k, props[k]); }
+      (Array.isArray(children) ? children : [children]).forEach(c => { if(c==null) return; if(typeof c === 'string') e.appendChild(document.createTextNode(c)); else e.appendChild(c); });
+      return e;
+    }
+    function formatETB(n){ return 'ETB ' + Number(n).toLocaleString(); }
+
+    /* -------------------------
+       Sample product data (20 items)
+       - Replace imageUrl fields with real images later
+       ------------------------- */
+    const PRODUCTS = [
+      { id:'p001', name:'(Women)', gender:'women', price:10000, tags:['traditional','hand-stitched'], imageUrl:'3cb0c1d5-ce1a-4d33-bc38-c723aad9ecf6.jpeg' },
+      { id:'p002', name:'Classic (Men)', gender:'men', price:8500, tags:['classic','ceremony'], imageUrl:'ab6b2c7b-0f37-4b17-8fe7-efec0afe992d.jpeg' },
+      { id:'p003', name:'Royal Pair (Couple Set)', gender:'couple', price:15000, tags:['couple','wedding'], imageUrl:'21bcd596-2342-43b3-b602-65bf642fc286.jpeg' },
+      { id:'p004', name:'(Women)', gender:'women', price:7200, tags:['modern','fusion'], imageUrl:'0ff09e6e-75f5-4522-887d-1976d2df20ad.jpeg' },
+      { id:'p005', name:'(Men)', gender:'men', price:9300, tags:['regal','embroidery'], imageUrl:'29732aab-dd9f-4720-baf6-0d5f39ddb075.jpeg' },
+      { id:'p019', name:'for kids ', gender:'women', price:7600, tags:['saffron','edge'], imageUrl:'f75845d6-0e7c-4377-9c66-ea682ba10274.jpeg' },
+      { id:'p020', name:'for kids ', gender:'men', price:8900, tags:['herald','tailored'], imageUrl:'89f0d09f-0c9d-43d2-9778-127036df86a3.jpeg' },
+     { id:'p020', name:'for famile', gender:'men', price:8900, tags:['herald','tailored'], imageUrl:'2d1eaa40-a1de-430a-89b7-ec83c48d7355.jpeg' }
+    ];
+
+    /* -------------------------
+       App State
+       ------------------------- */
+    let CART = JSON.parse(localStorage.getItem('elebem.cart') || '[]'); // {id, qty}
+    let filteredProducts = PRODUCTS.slice();
+    let viewMode = 'grid'; // grid | list
+
+    /* -------------------------
+       DOM references
+       ------------------------- */
+    const productsGrid = q('#productsGrid');
+    const searchInput = q('#searchInput');
+    const filterGender = q('#filterGender');
+    const sortBy = q('#sortBy');
+    const cartCount = q('#cartCount');
+    const cartDrawer = q('#cartDrawer');
+    const cartItemsPane = q('#cartItemsPane');
+    const cartSubtotal = q('#cartSubtotal');
+    const cartItemCountText = q('#cartItemCountText');
+    const cartToggle = q('#cartToggle');
+    const closeCart = q('#closeCart');
+    const clearCartBtn = q('#clearCartBtn');
+    const checkoutBtn = q('#checkoutBtn');
+
+    const backdrop = q('#backdrop');
+    const paymentModal = q('#paymentModal');
+    const paymentFor = q('#paymentFor');
+    const telebirrPanel = q('#telebirrPanel');
+
+    const logoBadge = q('#logoBadge');
+    const logoText = q('#logoText');
+    const headerMain = q('#headerMain');
+
+    /* -------------------------
+       Logo intro + idle animation
+       ------------------------- */
+    function playLogoIntro(){
+      // add .logo-intro class for animations (it exists on header markup)
+      headerMain.classList.add('logo-intro');
+      // show text after a delay
+      setTimeout(()=> {
+        logoText.style.opacity = '1';
+      }, 700);
+
+      // After intro, switch to idle breathing
+      setTimeout(()=> {
+        headerMain.classList.remove('logo-intro');
+        logoBadge.classList.add('idle');
+      }, 1800);
+    }
+
+    // allow clicking badge to briefly animate a flip
+    logoBadge.addEventListener('click', ()=> {
+      logoBadge.animate([
+        { transform: 'rotateY(0deg) scale(1)' },
+        { transform: 'rotateY(180deg) scale(1.06)' },
+        { transform: 'rotateY(0deg) scale(1)' }
+      ], { duration: 900, easing:'cubic-bezier(.2,.9,.3,1)'});
+    });
+
+    /* -------------------------
+       Render product cards
+       ------------------------- */
+    function makeProductElement(p){
+      const card = el('article', { class: 'product-card', role: 'listitem', 'data-id': p.id });
+
+      // media
+      const media = el('div', { class: 'product-media' }, [
+        el('img', { src: p.imageUrl, alt: p.name, style: 'width:100%; height:100%; object-fit:cover;' })
+      ]);
+
+      // info
+      const info = el('div', { class: 'product-info' }, [
+        el('div', { class: 'product-title' }, p.name),
+        el('div', { class: 'product-meta' }, [
+          el('div', { }, [
+            el('div', {}, p.tags.join(' • '))
+          ]),
+          el('div', { }, [
+            el('div', { class: 'price-chip', tabindex:0, role:'button', 'data-id': p.id }, formatETB(p.price))
+          ])
+        ]),
+        el('div', { class: 'payment-hint' }, 'Tap price to view payment methods • TeleBirr, Card, COD'),
+        el('div', { class: 'tags' }, p.tags.map(t => el('span', { class: 'tag' }, t)))
+      ]);
+
+      // attach nodes
+      card.appendChild(media);
+      card.appendChild(info);
+
+      // add button
+      const addBtn = el('button', { class: 'add-btn', 'aria-label': `Add ${p.name} to cart`, onclick: () => addToCart(p.id) }, 'Add');
+      card.appendChild(addBtn);
+
+      // price click -> open payment modal
+      card.querySelector('.price-chip').addEventListener('click', (ev) => {
+        openPaymentModal(p.id);
+      });
+      card.querySelector('.price-chip').addEventListener('keypress', (ev) => {
+        if(ev.key === 'Enter') openPaymentModal(p.id);
+      });
+
+      return card;
+    }
+
+    function renderProducts(list){
+      productsGrid.innerHTML = '';
+      (list.length ? list : []).forEach(p => {
+        productsGrid.appendChild(makeProductElement(p));
+      });
+    }
+
+    /* -------------------------
+       Filters / Search / Sort
+       ------------------------- */
+    // Debounce helper
+    function debounce(fn, wait=220){
+      let t;
+      return function(...args){
+        clearTimeout(t);
+        t = setTimeout(()=> fn.apply(this, args), wait);
+      };
+    }
+
+    function applyFilters(){
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const gender = filterGender.value;
+      let out = PRODUCTS.slice();
+
+      if(q){
+        out = out.filter(p => (p.name + ' ' + p.tags.join(' ')).toLowerCase().includes(q));
+      }
+      if(gender !== 'all'){
+        out = out.filter(p => p.gender === gender);
+      }
+
+      const sort = sortBy.value;
+      if(sort === 'price-asc') out.sort((a,b)=> a.price - b.price);
+      else if(sort === 'price-desc') out.sort((a,b)=> b.price - a.price);
+      // featured leaves original order
+      filteredProducts = out;
+      renderProducts(out);
+    }
+
+    searchInput.addEventListener('input', debounce(applyFilters, 240));
+    filterGender.addEventListener('change', applyFilters);
+    sortBy.addEventListener('change', applyFilters);
+
+    /* -------------------------
+       Cart logic
+       ------------------------- */
+    function saveCart(){
+      localStorage.setItem('elebem.cart', JSON.stringify(CART));
+    }
+
+    function getCartItemIndex(id){
+      return CART.findIndex(ci => ci.id === id);
+    }
+
+    function addToCart(id, qty=1){
+      const idx = getCartItemIndex(id);
+      if(idx === -1){
+        CART.push({ id, qty });
+      } else {
+        CART[idx].qty += qty;
+      }
+      saveCart();
+      updateCartUI();
+      // small animation cue
+      animateAddToCart();
+    }
+
+    function removeFromCart(id){
+      const idx = getCartItemIndex(id);
+      if(idx > -1) {
+        CART.splice(idx, 1);
+        saveCart();
+        updateCartUI();
+      }
+    }
+
+    function updateCartUI(){
+      // update count
+      const totalItems = CART.reduce((s,i)=> s + i.qty, 0);
+      cartCount.textContent = String(totalItems);
+      cartItemCountText.textContent = totalItems + ' item' + (totalItems !== 1 ? 's' : '');
+
+      // render cart rows
+      cartItemsPane.innerHTML = '';
+      if(CART.length === 0){
+        cartItemsPane.innerHTML = '<div style="padding:14px; color:var(--muted);">Your cart is empty. Add Habesha items to get started.</div>';
+        cartSubtotal.textContent = 'ETB 0';
+        return;
+      }
+
+      let subtotal = 0;
+      CART.forEach(ci => {
+        const prod = PRODUCTS.find(p => p.id === ci.id);
+        if(!prod) return;
+        subtotal += prod.price * ci.qty;
+
+        const row = el('div', { class: 'cart-row' }, [
+          el('div', {}, [
+            el('div', { class: 'title' }, prod.name),
+            el('div', { class: 'meta' }, formatETB(prod.price) + ' • qty: ' + ci.qty)
+          ]),
+          el('div', {}, [
+            el('button', { class: 'btn btn-ghost', onclick: ()=> { removeFromCart(ci.id); } }, 'Remove')
+          ])
+        ]);
+        cartItemsPane.appendChild(row);
+      });
+
+      cartSubtotal.textContent = formatETB(subtotal);
+    }
+
+    function clearCart(){
+      CART = [];
+      saveCart();
+      updateCartUI();
+    }
+
+    /* -------------------------
+       Cart drawer open/close
+       ------------------------- */
+    cartToggle.addEventListener('click', ()=> {
+      openCartDrawer();
+    });
+    closeCart.addEventListener('click', ()=> closeCartDrawer());
+    clearCartBtn.addEventListener('click', ()=> clearCart());
+    checkoutBtn.addEventListener('click', ()=> {
+      if(CART.length === 0){
+        alert('Your cart is empty. Add items first.');
+        return;
+      }
+      openPaymentModalForCart();
+    });
+
+    function openCartDrawer(){
+      cartDrawer.classList.add('open');
+    }
+    function closeCartDrawer(){
+      cartDrawer.classList.remove('open');
+    }
+
+    /* -------------------------
+       Payment modal behavior
+       ------------------------- */
+    function openPaymentModal(productId){
+      // productId optional; show product-specific payment info
+      const p = PRODUCTS.find(x=>x.id === productId);
+      paymentFor.textContent = p ? p.name + ' — ' + formatETB(p.price) : 'Order';
+      paymentModal.classList.add('open');
+      backdrop.classList.add('active');
+      telebirrPanel.style.display = 'none';
+
+      // open TeleBirr panel by default for product clicks
+      if(p){
+        // pre-select telebirr
+      }
+    }
+
+    function openPaymentModalForCart(){
+      // When checking out entire cart, show combined summary
+      const subtotal = CART.reduce((s,ci)=> {
+        const p = PRODUCTS.find(x => x.id === ci.id);
+        return s + (p ? p.price * ci.qty : 0);
+      }, 0);
+      paymentFor.textContent = 'Cart — ' + formatETB(subtotal);
+      paymentModal.classList.add('open');
+      backdrop.classList.add('active');
+    }
+
+    function closePaymentModal(){
+      paymentModal.classList.remove('open');
+      backdrop.classList.remove('active');
+      telebirrPanel.style.display = 'none';
+    }
+
+    // payment method click handlers (delegation)
+    qa('.method').forEach(m => {
+      m.addEventListener('click', () => {
+        const method = m.getAttribute('data-method');
+        if(method === 'telebirr'){
+          telebirrPanel.style.display = 'block';
+        } else if(method === 'card'){
+          telebirrPanel.style.display = 'none';
+          alert('Card payments are demo-only here. For production, integrate a secure gateway.');
+        } else if(method === 'cod'){
+          telebirrPanel.style.display = 'none';
+          alert('Cash on Delivery selected. We will contact you to confirm address and timing.');
+          closePaymentModal();
+        }
+      });
+      m.addEventListener('keypress', (ev)=> { if(ev.key === 'Enter') m.click(); });
+    });
+
+    // TeleBirr demo verify
+    q('#telebirrVerify').addEventListener('click', ()=> {
+      const phone = q('#telebirrPhone').value.trim();
+      const tx = q('#telebirrTx').value.trim();
+      if(!phone || !tx){
+        alert('Please provide your TeleBirr phone and transaction ID (demo).');
+        return;
+      }
+      // Demo: add a record to cart as paid and clear cart for demo; in real, mark order as paid server-side.
+      alert('Demo: TeleBirr transaction received. We will process the order. (This is a client-side demo.)');
+
+      // For demo, we'll push a "Paid" entry into cart to show confirmed item.
+      // In production, process server-side & clear temporary cart.
+      closePaymentModal();
+    });
+
+    q('#telebirrCancel').addEventListener('click', ()=> {
+      telebirrPanel.style.display = 'none';
+    });
+
+    q('#closePayment').addEventListener('click', closePaymentModal);
+    backdrop.addEventListener('click', closePaymentModal);
+
+    /* -------------------------
+       Add to cart animation (fly effect)
+       ------------------------- */
+    function animateAddToCart(){
+      // small pulse effect on cart toggle
+      cartToggle.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.06)' },
+        { transform: 'scale(1)' }
+      ], { duration: 420, easing: 'ease' });
+    }
+
+    /* -------------------------
+       open payment demo
+       ------------------------- */
+    function openPaymentDemo(){
+      openPaymentModal(null);
+      telebirrPanel.style.display = 'block';
+    }
+
+    /* -------------------------
+       Quick interactions: view mode toggles
+       ------------------------- */
+    q('#viewGrid').addEventListener('click', ()=> {
+      viewMode = 'grid';
+      q('.grid-products').style.gridTemplateColumns = 'repeat(3,1fr)';
+      q('#viewGrid').classList.add('active');
+      q('#viewList').classList.remove('active');
+    });
+    q('#viewList').addEventListener('click', ()=> {
+      viewMode = 'list';
+      q('.grid-products').style.gridTemplateColumns = '1fr';
+      q('#viewList').classList.add('active');
+      q('#viewGrid').classList.remove('active');
+    });
+
+    /* -------------------------
+       Small helper: scroll to section
+       ------------------------- */
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      window.scrollTo({ top: el.offsetTop - 24, behavior: 'smooth' });
+    }
+    window.scrollToSection = scrollToSection;
+    /* -------------------------
+       Initialisation on load
+       ------------------------- */
+    function init(){
+      // render initial products
+      renderProducts(PRODUCTS);
+      // restore cart
+      updateCartUI();
+      // logo intro
+      playLogoIntro();
+      // bind search header copy to main search
+      q('#searchHeader').addEventListener('input', (e)=> { searchInput.value = e.target.value; applyFilters(); });
+      // initial filter
+      applyFilters();
+    }
+
+    // run init
+    init();
+
+    /**************************************************************************
+     * End of script
+     **************************************************************************/
+  </script>
+</body>
+</html>
